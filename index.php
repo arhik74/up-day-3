@@ -167,7 +167,7 @@ if (isset($_GET["delete"])) {
     <ul>
     <?php foreach ($list->all() as $t): ?>
         <li class="<?= $t->done ? 'done' : '' ?>">
-            <?php if ($t->priority == "important") echo "🔥 "; ?>
+            <?php if ($t->priority == "important") echo " "; ?>
             <?= htmlspecialchars($t->title) ?>
             <a href="?toggle=<?= $t->id ?>">✓</a>
             <a href="?delete=<?= $t->id ?>">✕</a>
