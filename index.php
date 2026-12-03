@@ -191,7 +191,7 @@ if (isset($_POST["title"], $_POST["text"])) {
     header("Location: index.php"); exit;
 }
 
-// новый комментарий
+// новый комент
 if (isset($_POST["comment_text"], $_POST["post_id"])) {
     $post = $blog->findPost((int)$_POST["post_id"]);
     if ($post && trim($_POST["comment_text"]) !== "") {
@@ -207,7 +207,6 @@ if (isset($_POST["comment_text"], $_POST["post_id"])) {
 }
 
 // лайк
-// ОШИБКА: забыл $blog->save() — лайки не сохраняются после перезагрузки
 if (isset($_GET["like"])) {
     $post = $blog->findPost((int)$_GET["like"]);
     if ($post) {
