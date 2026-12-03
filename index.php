@@ -93,7 +93,7 @@ class Post implements Renderable {
     }
 }
 
-// блог — коллекция постов
+// блог посты 
 class Blog {
     private $posts = [];
   private $file = "blog.json";
