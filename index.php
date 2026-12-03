@@ -87,7 +87,7 @@ class Post implements Renderable {
         $html .= "<h3>" . htmlspecialchars($this->title) . "</h3>";
         $html .= "<p>Автор: " . htmlspecialchars($this->author) . " | " . $this->createdAt . "</p>";
       $html .= "<p>" . htmlspecialchars($this->text) . "</p>";
-        $html .= "<p>❤️ {$this->likes} <a href='?like={$this->id}'>лайк</a></p>";
+        $html .= "<p> {$this->likes} <a href='?like={$this->id}'>лайк</a></p>";
         $html .= "</div>";
         return $html;
     }
@@ -215,7 +215,7 @@ if (isset($_GET["like"])) {
     header("Location: index.php"); exit;
 }
 
-// удаление поста — только админ
+// удаление поста  только админ
 if (isset($_GET["delete"]) && $user->canDelete()) {
     $blog->removePost((int)$_GET["delete"]);
     $blog->save();
@@ -247,7 +247,7 @@ if (isset($_GET["delete"]) && $user->canDelete()) {
         <input type="text" name="author_name" placeholder="Ваше имя"><br>
         <input type="text" name="title" placeholder="Заголовок" required><br>
         <textarea name="text" rows="3" placeholder="Текст поста" required></textarea><br>
-        <button>Опубликовать</button>
+        <button>опубликовать</button>
     </form>
 
     <?php foreach ($blog->all() as $post): ?>
@@ -260,12 +260,12 @@ if (isset($_GET["delete"]) && $user->canDelete()) {
         <form method="post">
             <input type="hidden" name="post_id" value="<?= $post->id ?>">
       <input type="text" name="comment_author" placeholder="Ваше имя">
-            <input type="text" name="comment_text" placeholder="Ваш комментарий..." required>
-            <button>Отправить</button>
+            <input type="text" name="comment_text" placeholder="ваш коментарий" required>
+            <button>отпрвить</button>
         </form>
 
         <?php if ($user->canDelete()): ?>
-            <a href="?role=admin&delete=<?= $post->id ?>">🗑 Удалить пост</a>
+            <a href="?role=admin&delete=<?= $post->id ?>">🗑 удалить пост</a>
         <?php endif; ?>
 
     <?php endforeach; ?>
